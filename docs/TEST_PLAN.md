@@ -1,0 +1,9 @@
+# Test plan
+
+Use the workspace build script to compile the EA and script in MetaEditor. Require a result line with zero errors and zero warnings for each entry point plus a fresh EX5. Follow the setup guide to run the native script on an isolated offline chart and preserve its PAX1_SELFTEST_RESULT line. Its assertions exercise configuration, session offset, risk bounds, chart symbol rejection, bar cursor ordering, freshness, price and volume constraints, history and series sync, higher-timeframe closure, execution denial, identifiers and cursor serialization.
+
+Run the Python unit and integration commands in the README. They check journal parsing, the analyzer CLI with multiple Windows encodings and source-level guards for broker order APIs, external imports, default mode and the execution gate.
+
+For market-feed integration, use an authorized demo data feed or local tester history. First attach in DISABLED and confirm the startup gate and absence of bar processing. In OBSERVATION require a DATA_READY record and one CLOSED_BAR per observed M5 open. Compare the H1 and M15 values around their boundaries to timestamps on the broker chart. Change chart or reattach for one prefixed or suffixed pair and try an unsupported symbol. Check missing history and stale quotes, then restore the feed and confirm readiness. In SHADOW look for SHADOW_NO_EVALUATORS. In BACKTEST use local historical ticks and confirm the tester's order and deal lists are empty. Confirm DEMO rejects initialization and BACKTEST rejects attachment outside the tester. Record a dated journal, configuration, instrument, broker or local source, model and terminal build with each outcome.
+
+Restart, disconnect recovery and position reconciliation cannot qualify until a durable state implementation exists. Test crashes around state commits and use duplicate, reordered and missing broker events before any future execution enablement.

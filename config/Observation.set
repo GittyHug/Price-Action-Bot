@@ -1,0 +1,14 @@
+InpMode=1
+InpSymbolPrefix=
+InpSymbolSuffix=
+InpMaxTickAgeSeconds=120
+InpBrokerUtcOffsetMinutes=0
+InpSessionUtcOffsetMinutes=0
+InpSessionStartMinute=0
+InpSessionEndMinute=0
+InpTradeRiskPercent=0.10
+InpAggregateRiskPercent=0.50
+InpDailyLossPercent=1.00
+InpPeakDrawdownPercent=5.00
+InpMaxPositions=3
+InpMaxSymbolPositions=1

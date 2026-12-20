@@ -1,0 +1,1 @@
+AA	0	09:00	PAX1 (EURUSD,M5)	PAX1,1770000000,"EURUSD","PERIOD_M5","market_data","CLOSED_BAR","INFO","spread_points=8","",1
