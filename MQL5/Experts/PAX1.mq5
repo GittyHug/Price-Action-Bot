@@ -8,6 +8,7 @@
 #include "../Include/PAX1/Strategies/Strategy.mqh"
 #include "../Include/PAX1/PriceAction/Detector.mqh"
 #include "../Include/PAX1/Persistence/State.mqh"
+#include "../Include/PAX1/Forecast/Contracts.mqh"
 
 input PaxMode InpMode = DISABLED;
 input string InpSymbolPrefix = "";

@@ -1,0 +1,60 @@
+PAX1_SELFTEST_STARTED
+PAX1_SELFTEST,PASS,valid configuration
+PAX1_SELFTEST,PASS,overnight session UTC conversion
+PAX1_SELFTEST,PASS,exclusive session close
+PAX1_SELFTEST,PASS,invalid UTC offset
+PAX1_SELFTEST,PASS,invalid tick age configuration
+PAX1_SELFTEST,PASS,chart modes available
+PAX1_SELFTEST,PASS,backtest is tester only
+PAX1_SELFTEST,PASS,demo is always rejected
+PAX1_SELFTEST,PASS,valid percentage point risk limits
+PAX1_SELFTEST,PASS,reject factor of 100
+PAX1_SELFTEST,PASS,reject negative risk
+PAX1_SELFTEST,PASS,reject aggregate below per trade
+PAX1_SELFTEST,PASS,detect chart affixes
+PAX1_SELFTEST,PASS,validate explicit affixes
+PAX1_SELFTEST,PASS,reject mismatched affixes
+PAX1_SELFTEST,PASS,reject unsupported market
+PAX1_SELFTEST,PASS,reject nonexistent terminal symbol
+PAX1_SELFTEST,PASS,select initial symbol cursor
+PAX1_SELFTEST,PASS,new bar
+PAX1_SELFTEST,PASS,duplicate bar
+PAX1_SELFTEST,PASS,out of order bar
+PAX1_SELFTEST,PASS,subsequent bar
+PAX1_SELFTEST,PASS,same-symbol reinitialization preserves cursor
+PAX1_SELFTEST,PASS,chart symbol switch uses its own cursor
+PAX1_SELFTEST,PASS,switch back preserves earlier symbol cursor
+PAX1_SELFTEST,PASS,fresh tick at boundary
+PAX1_SELFTEST,PASS,stale tick
+PAX1_SELFTEST,PASS,future tick
+PAX1_SELFTEST,PASS,inconsistent millisecond timestamp
+PAX1_SELFTEST,PASS,prime quote age with delayed initial quote
+PAX1_SELFTEST,PASS,monotonic age inclusive boundary
+PAX1_SELFTEST,PASS,stalled server watermark cannot keep quote fresh
+PAX1_SELFTEST,PASS,reject regressed quote timestamp
+PAX1_SELFTEST,PASS,new quote renews age
+PAX1_SELFTEST,PASS,chart reinitialization resets quote age
+PAX1_SELFTEST,PASS,crossed quote
+PAX1_SELFTEST,PASS,valid volume grid
+PAX1_SELFTEST,PASS,invalid volume step
+PAX1_SELFTEST,PASS,off grid volume minimum
+PAX1_SELFTEST,PASS,inverted volume range
+PAX1_SELFTEST,PASS,closed H1 excludes forming OHLC
+PAX1_SELFTEST,PASS,short history
+PAX1_SELFTEST,PASS,unsynchronized series
+PAX1_SELFTEST,PASS,forming H1 cannot confirm early
+PAX1_SELFTEST,PASS,stale latest H1 interval
+PAX1_SELFTEST,PASS,reject quote from before the forming interval
+PAX1_SELFTEST,PASS,reject contiguous H1 bars off the standard timeframe grid
+PAX1_SELFTEST,PASS,gap in history
+PAX1_SELFTEST,PASS,inconsistent closed OHLC
+PAX1_SELFTEST,PASS,execution gate denies authorization
+PAX1_SELFTEST,PASS,deterministic setup ID
+PAX1_SELFTEST,PASS,direction changes setup ID
+PAX1_SELFTEST,PASS,pattern key changes setup ID
+PAX1_SELFTEST,PASS,cursor round trip
+PAX1_SELFTEST,PASS,reject unknown state version
+PAX1_SELFTEST,PASS,reject malformed state
+PAX1_SELFTEST,PASS,reject negative timestamp
+PAX1_SELFTEST,PASS,reject out of range timestamp
+PAX1_SELFTEST_RESULT,passed=58,failed=0

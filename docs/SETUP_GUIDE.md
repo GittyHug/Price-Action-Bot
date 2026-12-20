@@ -24,6 +24,10 @@ The build writes compile logs to build and EX5 files alongside both sources. Met
 
 Run PAX1SelfTest from Navigator → Scripts on an isolated offline chart and save the summary and assertion lines from the Experts tab. The test creates no trade requests and requires no login. For a local Strategy Tester observation run, select PAX1, a supported symbol with cached ticks and the BACKTEST input. Broker execution and simulated execution are both disarmed in this phase.
 
+For portable offline qualification, use a separate folder with the MT5 executable and compiled scripts. An isolated chart may need the local Default market symbol definitions and cached history for the selected chart before the startup script dispatches. Bring over only market-data cache files for the intended symbols. Start the portable terminal with no account credentials and a loopback-only proxy configuration. The [platform startup reference](https://www.metatrader5.com/en/terminal/help/start_advanced/start) documents the StartUp script, symbol, timeframe and shutdown options.
+
+The self-test writes a receipt to MQL5/Files/PAX1SelfTest.log. PAX1HistoryProbe takes an explicit InpAsOf server-wall-clock datetime and records cached OHLC series and locally available specifications for EURUSD, GBPUSD and USDJPY. Compare a historical weekday with a weekend timestamp. The probe does not construct or inject quotes. The separate PAX1Qualification EA is a tester-only wrapper around the self-test. MetaTrader may still require a tester account environment even with local history.
+
 Read exported or local Experts journal logs using:
 
 ```powershell

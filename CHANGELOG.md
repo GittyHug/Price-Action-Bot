@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 01 final qualification
+
+- Shared the native assertion suite between the script and tester harness and added machine-readable runtime receipts and an offline history probe.
+- Added typed conditional forecast contracts, an append-only analysis journal design and MT5 and TradingView visual analysis specifications.
+
 ## 0.1.1
 
 - Keyed observation cursors by chart symbol and verified timeframe alignment against the chart quote.

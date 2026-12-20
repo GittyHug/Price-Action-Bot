@@ -69,23 +69,35 @@ bool PaxBarValid(const MqlRates &bar)
           bar.high >= MathMax(bar.open,bar.close);
 }
 
-string PaxSeriesIssue(const bool synchronized,const int count,const MqlRates &bars[],
-                      const int seconds,const datetime as_of,const datetime quote_time)
+string PaxBarWindowIssue(const MqlRates &bars[],const int seconds,const datetime as_of)
 {
-   if(count != 3 || ArraySize(bars) < 3)
-      return "MISSING_HISTORY";
-   if(!synchronized)
-      return "SERIES_UNSYNCHRONIZED";
    if(seconds <= 0 || bars[2].time <= 0 || bars[2].time % seconds != 0 ||
       bars[1].time + seconds != bars[2].time ||
       bars[0].time + seconds != bars[1].time ||
       bars[2].time > as_of || as_of >= bars[2].time + seconds)
       return "BAR_ALIGNMENT";
-   if(quote_time < bars[2].time)
-      return "QUOTE_BEFORE_INTERVAL";
    if(!PaxBarValid(bars[0]) || !PaxBarValid(bars[1]))
       return "INVALID_OHLC";
    return "";
+}
+
+string PaxHistoryIssue(const bool synchronized,const int count,const MqlRates &bars[],
+                       const int seconds,const datetime as_of)
+{
+   if(count != 3 || ArraySize(bars) < 3)
+      return "MISSING_HISTORY";
+   if(!synchronized)
+      return "SERIES_UNSYNCHRONIZED";
+   return PaxBarWindowIssue(bars,seconds,as_of);
+}
+
+string PaxSeriesIssue(const bool synchronized,const int count,const MqlRates &bars[],
+                      const int seconds,const datetime as_of,const datetime quote_time)
+{
+   const string issue = PaxHistoryIssue(synchronized,count,bars,seconds,as_of);
+   if(issue != "")
+      return issue;
+   return quote_time < bars[2].time ? "QUOTE_BEFORE_INTERVAL" : "";
 }
 
 struct PaxChartCursor

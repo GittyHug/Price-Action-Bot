@@ -20,3 +20,12 @@ A disconnected or stale quote, insufficient history, gap, invalid specification 
 Future coordination requires a single writer or an atomic cross-instance compare-and-swap operation per portfolio scope. MQL5 serializes events within one instance while separate chart EAs can run independently. Preserve setup-scoped idempotency across retries. A failed state load must hold risk authorization closed until the system distinguishes a new scope from unreadable or corrupt state. Reconciliation must handle fills and cancellations between pending-order and position reads. Qualify a coherent broker snapshot or retry an inconsistent read before using it to establish exposure. The Phase 01 interfaces do not implement this coordination.
 
 The session window uses minutes since midnight in the configured session clock, with inclusive start, exclusive end and equal bounds for 24 hours. Configure the broker and session UTC offsets explicitly. They are fixed for a run and require adjustment at DST changes. Session membership is recorded as a diagnostic and does not control data readiness.
+
+## Approved analysis modules
+
+1. The **Market Intelligence Engine** converts synchronized closed candles into versioned events and regime evidence. It will publish explicit observation and confirmation times.
+2. The **Forecast Engine** accepts only the evidence available at its decision time. It emits immutable conditional scenarios through the typed [forecast contracts](FORECAST_ENGINE_SPEC.md).
+3. The **Analysis Journal** persists forecasts by ID and appends separate lifecycle transitions with an expected sequence. Renderers and evaluators read detached records. The journal resolves later status from append order.
+4. The **Visual Analysis Engine** consumes events and journal records through a one-way display interface. Its [MT5 design](VISUAL_ANALYSIS_SPEC.md) covers native objects, ownership and render budgets.
+5. The **TradingView Pine Script Companion** implements versioned equivalent analysis rules on TradingView's own feed. Its [design](TRADINGVIEW_COMPANION_SPEC.md) defines parity checks and feed differences.
+6. The **Forecast Evaluation Engine** reads immutable originals and later observations and computes the [research metrics](RESEARCH_PROTOCOL.md) offline. It reports missing or ambiguous outcomes explicitly.

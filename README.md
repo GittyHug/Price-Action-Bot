@@ -10,4 +10,4 @@ python -m unittest discover -s tests/unit -v
 python -m unittest discover -s tests/integration -v
 ```
 
-The [setup guide](docs/SETUP_GUIDE.md) covers installing the two compiled entry points and attaching the EA. See the [Phase 01 report](reports/PHASE_01.md) for verification results and the [project specification](docs/PROJECT_SPEC.md) for scope.
+The [setup guide](docs/SETUP_GUIDE.md) covers installing the compiled EA and running the native checks. See the [final Phase 01 qualification report](reports/PHASE_01_FINAL_QUALIFICATION.md) for verification and the [project specification](docs/PROJECT_SPEC.md) for scope.
