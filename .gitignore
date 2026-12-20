@@ -4,6 +4,12 @@
 *.pem
 *.pfx
 credentials*
+accounts.dat
+servers.dat
+common.ini
+certificates/
+bases/
+tester/
 *.ex5
 *.ex4
 *.log

@@ -16,7 +16,7 @@ The build writes compile logs to build and EX5 files alongside both sources. Met
 
 ## Attach in observation mode
 
-1. In an authorized demo or offline MT5 installation, leave Algo Trading off and choose File → Open Data Folder.
+1. For feed observation, use an authorized demo data connection. For offline checks, use the native self-test or the Strategy Tester with local history. Leave Algo Trading off and choose File → Open Data Folder.
 2. Copy MQL5/Experts/PAX1.ex5 into the terminal data folder's MQL5/Experts. To run the checks, also copy MQL5/Scripts/PAX1SelfTest.ex5 into MQL5/Scripts.
 3. Refresh Navigator and open the broker's EURUSD, GBPUSD or USDJPY chart at any timeframe. Attach PAX1 from Expert Advisors.
 4. In Inputs set InpMode to OBSERVATION or load config/Observation.set. The EA validates the attached chart symbol against broker currency metadata. For a strict affix match, enter the exact prefix and suffix. Set the two UTC offsets when interpreting a restricted session window.

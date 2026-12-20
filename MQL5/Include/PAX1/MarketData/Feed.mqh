@@ -32,7 +32,7 @@ struct PaxFrame
    ENUM_TIMEFRAMES timeframe;
    MqlRates previous;
    MqlRates closed;
-   datetime confirmed_at;
+   datetime nominal_close_at;
 };
 
 struct PaxSnapshot
@@ -89,32 +89,36 @@ bool PaxReadSpec(const string symbol,PaxSymbolSpec &spec)
 }
 
 string PaxReadFrame(const string symbol,const ENUM_TIMEFRAMES timeframe,
-                    const datetime as_of,PaxFrame &frame)
+                    const datetime as_of,const datetime quote_time,PaxFrame &frame)
 {
    MqlRates bars[3];
    const int count = CopyRates(symbol,timeframe,0,3,bars);
    const bool synchronized = SeriesInfoInteger(symbol,timeframe,SERIES_SYNCHRONIZED) != 0;
-   const string issue = PaxSeriesIssue(synchronized,count,bars,PeriodSeconds(timeframe),as_of);
+   const string issue = PaxSeriesIssue(synchronized,count,bars,PeriodSeconds(timeframe),as_of,quote_time);
    if(issue == "")
    {
       frame.timeframe = timeframe;
       frame.previous = bars[0];
       frame.closed = bars[1];
-      frame.confirmed_at = bars[2].time;
+      frame.nominal_close_at = bars[2].time;
    }
    return issue;
 }
 
-string PaxReadSnapshot(const string symbol,const datetime now,const int max_age,
+string PaxReadSnapshot(const string symbol,const int max_age,const bool tester,CPaxQuoteAge &quote_age,
                        PaxSnapshot &snapshot,ENUM_TIMEFRAMES &failed_frame)
 {
    failed_frame = PERIOD_CURRENT;
-   snapshot.server_time = now;
-   if(!SymbolInfoTick(symbol,snapshot.quote))
+   const bool have_quote = SymbolInfoTick(symbol,snapshot.quote);
+   // Read the terminal's server watermark after sampling the chart quote.
+   snapshot.server_time = TimeCurrent();
+   if(!have_quote)
       return "NO_TICK";
    if(!SymbolIsSynchronized(symbol))
       return "SYMBOL_UNSYNCHRONIZED";
-   string issue = PaxTickIssue(snapshot.quote,now,max_age);
+   const datetime now = snapshot.server_time;
+   string issue = tester ? PaxTickIssue(snapshot.quote,now,max_age) :
+                           quote_age.Issue(snapshot.quote,now,max_age,GetTickCount64());
    if(issue != "")
       return issue;
    if(!PaxReadSpec(symbol,snapshot.spec))
@@ -134,15 +138,15 @@ string PaxReadSnapshot(const string symbol,const datetime now,const int max_age,
    snapshot.spread_points = (snapshot.quote.ask - snapshot.quote.bid) / snapshot.spec.point;
 
    failed_frame = PERIOD_H1;
-   issue = PaxReadFrame(symbol,failed_frame,now,snapshot.h1);
+   issue = PaxReadFrame(symbol,failed_frame,now,snapshot.quote.time,snapshot.h1);
    if(issue != "")
       return issue;
    failed_frame = PERIOD_M15;
-   issue = PaxReadFrame(symbol,failed_frame,now,snapshot.m15);
+   issue = PaxReadFrame(symbol,failed_frame,now,snapshot.quote.time,snapshot.m15);
    if(issue != "")
       return issue;
    failed_frame = PERIOD_M5;
-   return PaxReadFrame(symbol,failed_frame,now,snapshot.m5);
+   return PaxReadFrame(symbol,failed_frame,now,snapshot.quote.time,snapshot.m5);
 }
 
 #endif

@@ -24,12 +24,13 @@ def read_journal(path):
 
 def parse_diagnostics(journal):
     for line_number, line in enumerate(io.StringIO(journal), 1):
-        # Journal envelope fields are tab separated. The Print message is last.
-        marker = line.find("PAX1,")
-        if marker < 0 or (marker and line[marker - 1] != "\t"):
+        # MT5 prefixes severity, status, time and source. Tabs in the message
+        # belong to its CSV payload.
+        fields = line.split("\t", 4) if not line.startswith("PAX1,") else [line]
+        if len(fields) not in (1, 5) or not fields[-1].startswith("PAX1,"):
             continue
         try:
-            cells = next(csv.reader([line[marker:]], strict=True))
+            cells = next(csv.reader([fields[-1]], strict=True))
             if len(cells) != len(FIELDS) + 1:
                 raise ValueError("wrong number of fields")
             record = dict(zip(FIELDS, cells[1:], strict=True))

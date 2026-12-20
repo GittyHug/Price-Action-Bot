@@ -18,6 +18,19 @@ class DiagnosticTests(unittest.TestCase):
     def test_ignores_other_journal_messages(self):
         self.assertEqual(list(parse_diagnostics("PAX1_SELFTEST,PASS,new bar")), [])
 
+    def test_marker_in_source_column_does_not_hide_record(self):
+        journal = (
+            'AA\t0\t09:00\tPAX1 (EURUSDPAX1,,M5)\tPAX1,150,EURUSD,'
+            'M5,core,READY,INFO,,,1\n'
+        )
+        record, = parse_diagnostics(journal)
+        self.assertEqual(record["event_code"], "READY")
+
+    def test_quoted_tab_remains_in_message(self):
+        journal = 'AA\t0\t09:00\tPAX1 (EURUSD,M5)\tPAX1,150,EURUSD,M5,core,READY,INFO,"a\tb",,1'
+        record, = parse_diagnostics(journal)
+        self.assertEqual(record["measurements"], "a\tb")
+
     def test_rejects_truncated_marker_row(self):
         with self.assertRaisesRegex(ValueError, "journal line 2"):
             list(parse_diagnostics("other journal data\nPAX1,150,EURUSD\n"))

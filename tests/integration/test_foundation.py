@@ -3,8 +3,8 @@ import re
 import subprocess
 import sys
 import unittest
-from uuid import uuid4
 from pathlib import Path
+from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -27,12 +27,31 @@ class FoundationIntegrationTests(unittest.TestCase):
 
     def test_phase_has_no_order_submission_or_external_code_imports(self):
         forbidden = re.compile(
-            r"\b(?:OrderSend(?:Async)?|CTrade|TRADE_ACTION_[A-Z_]+|WebRequest)\b"
+            r"\b(?:OrderSend(?:Async)?|CTrade|TRADE_ACTION_[A-Z_]+|WebRequest|SocketCreate)\b"
             r"|^\s*#\s*import\b", re.MULTILINE
         )
         for source in (ROOT / "MQL5").rglob("*.mq*"):
             with self.subTest(source=source):
                 self.assertIsNone(forbidden.search(source.read_text()))
+
+    def test_mql_includes_resolve_only_within_reviewed_sources(self):
+        sources = {path.resolve() for path in (ROOT / "MQL5").rglob("*.mq*")}
+        for source in sources:
+            for line in source.read_text().splitlines():
+                if re.match(r"^\s*#\s*include\b", line):
+                    with self.subTest(source=source, directive=line):
+                        match = re.fullmatch(r'\s*#\s*include\s*"([^"]+)"\s*', line)
+                        self.assertIsNotNone(match)
+                        self.assertIn((source.parent / match[1]).resolve(), sources)
+
+    def test_sensitive_terminal_artifacts_are_ignored(self):
+        paths = ["accounts.dat", "servers.dat", "common.ini", "certificates/account.pfx",
+                 "bases/example/symbols.dat", "tester/agent/cache.bin"]
+        result = subprocess.run(
+            ["git", "check-ignore", "--", *paths], cwd=ROOT,
+            capture_output=True, text=True, check=True,
+        )
+        self.assertCountEqual(result.stdout.splitlines(), paths)
 
     def test_disabled_default_and_unconditional_gate(self):
         ea = (ROOT / "MQL5/Experts/PAX1.mq5").read_text()

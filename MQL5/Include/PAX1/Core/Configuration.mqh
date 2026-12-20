@@ -1,7 +1,7 @@
 #ifndef PAX1_CONFIGURATION
 #define PAX1_CONFIGURATION
 
-#define PAX1_VERSION "0.1.0"
+#define PAX1_VERSION "0.1.1"
 #define PAX1_CONFIG_VERSION "1"
 
 enum PaxMode { DISABLED, OBSERVATION, SHADOW, BACKTEST, DEMO };
@@ -29,6 +29,12 @@ bool PaxValidateConfig(const PaxConfig &config)
           MathAbs(config.session.session_utc_minutes) <= 840 &&
           config.session.start_minute >= 0 && config.session.start_minute < 1440 &&
           config.session.end_minute >= 0 && config.session.end_minute < 1440;
+}
+
+bool PaxModeAvailable(const PaxMode mode,const bool tester)
+{
+   return mode == DISABLED || mode == OBSERVATION || mode == SHADOW ||
+          (mode == BACKTEST && tester);
 }
 
 bool PaxInSession(const datetime server_time,const PaxSession &session)
