@@ -8,6 +8,10 @@ For execution research, use MT5's Every tick based on real ticks model and flag 
 
 Use walk-forward validation with training dates strictly before each forward window. Run parameter sensitivity near selected settings and stress spread, commission, swaps, slippage and fills. Record all runs, including discarded variants, with inputs, software version, data manifest, costs and results. Report sample sizes, turnover, exposure, drawdown and uncertainty intervals that account for dependence in time. Describe failure cases and regime sensitivity. No profitability optimization is authorized in Phase 01.
 
+## Phase 02 event qualification
+
+Version the [parameter rulebook](PRICE_ACTION_RULEBOOK.md) and broker calendar with each run. Preserve closed-bar observation times and distinguish source-bar location from actual confirmation. Compare full chronological evaluation with one-bar replay and require invariant records after each appended bar. Include missing and revised history, equality, outside-bar ambiguity, protected-level failure and delayed higher-timeframe evidence. Historical warm-up is analytical context. Evaluate profitability only in a separately authorized phase.
+
 ## Conditional forecast evaluation
 
 Freeze the point-in-time forecast and follow its original horizon. Select evaluation price side, confirmation rules, target completion, overlap handling, intrabar tie rules and censoring policy before the run. When multiple barriers fall within an OHLC bar, use ordered tick evidence or mark the outcome ambiguous and report its frequency. Report each metric's denominator, missing data, event counts and uncertainty. Record a forecast's supersession as a lifecycle event and retain the original in the study cohort. A revised prediction receives a different ID and its own outcome.

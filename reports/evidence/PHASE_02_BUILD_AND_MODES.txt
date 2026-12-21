@@ -1,0 +1,20 @@
+PAX1.mq5
+Result: 0 errors, 0 warnings, 3741 ms elapsed, cpu='X64 Regular'
+PAX1SelfTest.mq5
+Result: 0 errors, 0 warnings, 1225 ms elapsed, cpu='X64 Regular'
+PAX1Qualification.mq5
+Result: 0 errors, 0 warnings, 1303 ms elapsed, cpu='X64 Regular'
+PAX1HistoryProbe.mq5
+Result: 0 errors, 0 warnings, 928 ms elapsed, cpu='X64 Regular'
+PAX1IntelligenceTest.mq5
+Result: 0 errors, 0 warnings, 6982 ms elapsed, cpu='X64 Regular'
+
+[OBSERVATION isolated chart]
+PAX1,0,"USDJPY",PERIOD_CURRENT,"execution","HARD_DISARMED","INFO","OBSERVATION","",1
+PAX1,0,"USDJPY",PERIOD_CURRENT,"intelligence","ANALYSIS_UNREADY","WARN","","DISCONNECTED",1
+PAX1,0,"USDJPY",PERIOD_CURRENT,"market_data","DATA_REJECTED","WARN","","DISCONNECTED",1
+
+[SHADOW isolated chart]
+PAX1,0,"USDJPY",PERIOD_CURRENT,"execution","HARD_DISARMED","INFO","SHADOW","",1
+PAX1,0,"USDJPY",PERIOD_CURRENT,"intelligence","ANALYSIS_UNREADY","WARN","","DISCONNECTED",1
+PAX1,0,"USDJPY",PERIOD_CURRENT,"market_data","DATA_REJECTED","WARN","","DISCONNECTED",1

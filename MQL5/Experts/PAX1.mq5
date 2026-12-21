@@ -1,4 +1,4 @@
-#property description "PA-X1 Phase 01 market-data foundation"
+#property description "PA-X1 Phase 02 closed-bar market intelligence"
 
 #include "../Include/PAX1/Core/Configuration.mqh"
 #include "../Include/PAX1/MarketData/Feed.mqh"
@@ -9,6 +9,8 @@
 #include "../Include/PAX1/PriceAction/Detector.mqh"
 #include "../Include/PAX1/Persistence/State.mqh"
 #include "../Include/PAX1/Forecast/Contracts.mqh"
+#include "../Include/PAX1/Intelligence/TerminalHistory.mqh"
+#include "../Include/PAX1/Intelligence/Renderer.mqh"
 
 input PaxMode InpMode = DISABLED;
 input string InpSymbolPrefix = "";
@@ -24,14 +26,70 @@ input double InpDailyLossPercent = 1.00;
 input double InpPeakDrawdownPercent = 5.00;
 input int InpMaxPositions = 3;
 input int InpMaxSymbolPositions = 1;
+input int InpHistoryD1 = 250;
+input int InpHistoryH4 = 500;
+input int InpHistoryH1 = 1000;
+input int InpHistoryM15 = 1000;
+input int InpHistoryM5 = 2000;
+input int InpSwingLeft = 2;
+input int InpSwingRight = 2;
+input int InpExternalScale = 2;
+input int InpEqualTicks = 0;
+input int InpBreakTicks = 1;
+input int InpVolatilityBars = 8;
+input int InpReactionSeparation = 3;
+input double InpZoneRangeFraction = 0.15;
+input bool InpSwingProminence = true;
+input string InpBrokerCalendar = "";
+input bool InpShowStructure = true;
+input bool InpShowZones = true;
+input bool InpShowLiquidity = true;
+input bool InpShowAnalysis = true;
 
 PaxConfig settings;
 CPaxExecutionGate gate;
 CPaxBarCursor cursor;
 CPaxQuoteAge observation_quote_age;
+CPaxChartIntelligence chart_intelligence;
+CPaxIntelligenceRenderer chart_renderer;
 string latest_event;
 string last_issue;
 ENUM_TIMEFRAMES last_failed_frame = PERIOD_CURRENT;
+
+bool UsesIntelligence()
+{
+   return InpMode == OBSERVATION || InpMode == SHADOW;
+}
+
+void ShowIntelligence(const bool connection,const bool tester,const PaxExecutionDataStatus execution_data)
+{
+   PaxIntelligenceSnapshot result;
+   chart_intelligence.Refresh(_Symbol,connection,tester,settings.max_tick_age_seconds,execution_data,result);
+   // Nonvisual tester agents still evaluate bars. Chart commands belong to chart sessions.
+   if(tester && !MQLInfoInteger(MQL_VISUAL_MODE)) return;
+   string labels[5];
+   PaxFrameAnalysis current={};
+   for(int i=0;i<5;i++)
+   {
+      const PaxFrameAnalysis view=result.frames[i];
+      labels[i]=view.connected==CONNECTED_ANALYSIS_READY ?
+                view.explanation+" "+EnumToString(view.context.regime) :
+                EnumToString(view.timeframe)+" analytical data unavailable.";
+      if(view.timeframe==_Period && view.connected==CONNECTED_ANALYSIS_READY) current=view;
+   }
+   PaxIntelEvent recent[];
+   if(current.processed_open>0)
+   {
+      const int count=chart_intelligence.EventCount(_Period);
+      const int window=MathMin(count,160);
+      if(ArrayResize(recent,window)==window)
+         for(int i=0;i<window;i++)
+            chart_intelligence.ReadEvent(_Period,count-window+i,recent[i]);
+   }
+   const string agreement=result.conflict ? "Directional conflict" :
+      StringFormat("Directional frames: %d bullish, %d bearish",result.bullish_frames,result.bearish_frames);
+   chart_renderer.Draw(current,recent,labels,agreement);
+}
 
 bool Connected()
 {
@@ -78,6 +136,20 @@ int OnInit()
       PaxDiagnostic(now,_Symbol,PERIOD_CURRENT,"core","CURSOR_INIT_FAILED","ERROR","","CURSOR_ALLOCATION");
       return INIT_FAILED;
    }
+   if(UsesIntelligence())
+   {
+      const int depths[5]={InpHistoryD1,InpHistoryH4,InpHistoryH1,InpHistoryM15,InpHistoryM5};
+      PaxIntelRules rules={InpSwingLeft,InpSwingRight,InpExternalScale,InpEqualTicks,InpBreakTicks,
+                           InpVolatilityBars,InpReactionSeparation,InpZoneRangeFraction,InpSwingProminence};
+      const int start=((InpSessionStartMinute+InpBrokerUtcOffsetMinutes-InpSessionUtcOffsetMinutes)%1440+1440)%1440;
+      const int length=(InpSessionEndMinute-InpSessionStartMinute+1440)%1440;
+      if(!chart_intelligence.Prepare(rules,depths,InpBrokerCalendar,start*60,length*60))
+      {
+         PaxDiagnostic(now,_Symbol,PERIOD_CURRENT,"intelligence","INVALID_INTELLIGENCE_CONFIG","ERROR","","RULES_DEPTH_OR_CALENDAR");
+         return INIT_PARAMETERS_INCORRECT;
+      }
+      chart_renderer.Bind(ChartID(),InpShowStructure,InpShowZones,InpShowLiquidity,InpShowAnalysis);
+   }
    if(InpMode != DISABLED && !MQLInfoInteger(MQL_TESTER) && !EventSetTimer(1))
    {
       PaxDiagnostic(now,_Symbol,PERIOD_CURRENT,"core","TIMER_FAILED","ERROR",IntegerToString(GetLastError()),"");
@@ -98,10 +170,18 @@ void Observe()
    snapshot.server_time = TimeCurrent();
    ENUM_TIMEFRAMES failed_frame = PERIOD_CURRENT;
    string issue = "DISCONNECTED";
-   if(Connected())
-      issue = PaxReadSnapshot(_Symbol,settings.max_tick_age_seconds,MQLInfoInteger(MQL_TESTER) != 0,
+   const bool connection=Connected();
+   const bool tester=MQLInfoInteger(MQL_TESTER)!=0;
+   if(connection)
+      issue = PaxReadSnapshot(_Symbol,settings.max_tick_age_seconds,tester,
                               observation_quote_age,snapshot,failed_frame);
    const datetime now = snapshot.server_time;
+   const bool execution_ready=issue=="" && snapshot.permissions.terminal && snapshot.permissions.program &&
+      snapshot.permissions.account && snapshot.permissions.account_expert &&
+      snapshot.spec.trade_mode!=SYMBOL_TRADE_MODE_DISABLED && snapshot.spec.trade_mode!=SYMBOL_TRADE_MODE_CLOSEONLY &&
+      (snapshot.spec.order_mode&SYMBOL_ORDER_SL)!=0;
+   if(UsesIntelligence())
+      ShowIntelligence(connection,tester,execution_ready ? EXECUTION_DATA_READY : EXECUTION_DATA_UNAVAILABLE);
    if(issue != "")
    {
       if(issue != last_issue || failed_frame != last_failed_frame)
@@ -157,5 +237,6 @@ void OnTimer()
 void OnDeinit(const int reason)
 {
    EventKillTimer();
+   chart_renderer.Clear();
    Comment("");
 }

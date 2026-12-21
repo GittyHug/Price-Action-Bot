@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- Added bounded, closed-bar market intelligence for five timeframes, with versioned structure, candles, zones, liquidity and regime evidence.
+- Integrated analysis into OBSERVATION and SHADOW and added native MT5 visual layers and replay qualification.
+
 ## Phase 01 final qualification
 
 - Shared the native assertion suite between the script and tester harness and added machine-readable runtime receipts and an offline history probe.

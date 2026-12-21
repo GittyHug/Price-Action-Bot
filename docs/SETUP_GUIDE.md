@@ -28,6 +28,8 @@ For portable offline qualification, use a separate folder with the MT5 executabl
 
 The self-test writes a receipt to MQL5/Files/PAX1SelfTest.log. PAX1HistoryProbe takes an explicit InpAsOf server-wall-clock datetime and records cached OHLC series and locally available specifications for EURUSD, GBPUSD and USDJPY. Compare a historical weekday with a weekend timestamp. The probe does not construct or inject quotes. The separate PAX1Qualification EA is a tester-only wrapper around the self-test. MetaTrader may still require a tester account environment even with local history.
 
+For the Phase 02 native checks, also copy PAX1IntelligenceTest.ex5 to MQL5/Scripts and run it on an isolated chart. Save PAX1IntelligenceTest.log from MQL5/Files. For authorized feed observation, the PAX1 inputs expose per-frame history depths, rule settings and visibility for structure, zones, liquidity and status. See the [rulebook](PRICE_ACTION_RULEBOOK.md) for the broker-calendar syntax and warm-up requirements.
+
 Read exported or local Experts journal logs using:
 
 ```powershell

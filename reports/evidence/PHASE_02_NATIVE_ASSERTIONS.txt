@@ -1,0 +1,173 @@
+[Phase 02]
+PAX2_NATIVE_STARTED
+PAX2_ASSERT,PASS,candle exact range, body, wicks and closing position
+PAX2_ASSERT,PASS,bullish engulfing and outside flags
+PAX2_ASSERT,PASS,inside bar flag
+PAX2_ASSERT,PASS,bearish engulfing and upper rejection
+PAX2_ASSERT,PASS,lower rejection and prior-normalized compression
+PAX2_ASSERT,PASS,body-based displacement
+PAX2_ASSERT,PASS,same-side momentum deterioration and overlap
+PAX2_ASSERT,PASS,zero-range has finite neutral position and indecision
+PAX2_ASSERT,PASS,tick-rounded equality and strict buffer
+PAX2_ASSERT,PASS,regime bullish with independent high volatility
+PAX2_ASSERT,PASS,regime returns configured evidence thresholds and rule version
+PAX2_ASSERT,PASS,regime bearish with confirmed directional structure
+PAX2_ASSERT,PASS,ranging evidence with low volatility
+PAX2_ASSERT,PASS,structural transition is independent of directional efficiency
+PAX2_ASSERT,PASS,warm-up and zero denominator are explicit
+PAX2_ASSERT,PASS,displacement-base lifecycle full and sequential event equality
+PAX2_ASSERT,PASS,displacement-base lifecycle every historical event prefix invariant
+PAX2_ASSERT,PASS,demand cannot exist before directional departure
+PAX2_ASSERT,PASS,demand zone publishes fresh partial tested and invalid states with age
+PAX2_ASSERT,PASS,supply mirror full and sequential event equality
+PAX2_ASSERT,PASS,supply mirror every historical event prefix invariant
+PAX2_ASSERT,PASS,supply mirrors base and later displacement
+PAX2_ASSERT,PASS,completed day and configured session contribute liquidity levels
+PAX2_ASSERT,PASS,five independent historical frames report directional conflict
+PAX2_ASSERT,PASS,disconnected analytical frames cannot inflate connected agreement
+PAX2_ASSERT,PASS,established bullish full and sequential event equality
+PAX2_ASSERT,PASS,established bullish every historical event prefix invariant
+PAX2_ASSERT,PASS,first eligible swings establish references without fabricating progressions
+PAX2_ASSERT,PASS,bullish history accepted
+PAX2_ASSERT,PASS,external trend, protected low and independent historical readiness
+PAX2_ASSERT,PASS,external HH exact source price and confirmation candle
+PAX2_ASSERT,PASS,external HL priced at 103
+PAX2_ASSERT,PASS,one closing bullish BOS against previously confirmed 122
+PAX2_ASSERT,PASS,clustered support resistance and liquidity published
+PAX2_EXAMPLE,PERIOD_H1 bullish external structure. STRUCTURE_AND_DIRECTIONAL_EFFICIENCY protected_low=113.00
+PAX2_ASSERT,PASS,chart fixture creates external user-owned object
+PAX2_ASSERT,PASS,chart renders and verifies owned objects
+PAX2_ASSERT,PASS,rendered annotation includes actual confirmation time
+PAX2_ASSERT,PASS,chart cleanup removes only owned objects
+PAX2_ASSERT,PASS,fixture removes its own external test object
+PAX2_ASSERT,PASS,established bearish full and sequential event equality
+PAX2_ASSERT,PASS,established bearish every historical event prefix invariant
+PAX2_ASSERT,PASS,external bearish progression and protected high
+PAX2_CASE,bearish,STRUCT_BEARISH,protected=187.00
+PAX2_TRACE,bearish,LL,STRUCT_UNKNOWN,at=2024.02.01 22:00,level=163
+PAX2_TRACE,bearish,LH,STRUCT_UNKNOWN,at=2024.02.02 04:00,level=197
+PAX2_TRACE,bearish,LL,STRUCT_BEARISH,at=2024.02.02 10:00,level=148
+PAX2_TRACE,bearish,LH,STRUCT_BEARISH,at=2024.02.02 16:00,level=187
+PAX2_TRACE,bearish,LL,STRUCT_BEARISH,at=2024.02.02 22:00,level=133
+PAX2_ASSERT,PASS,bearish LH LL and closing BOS
+PAX2_ASSERT,PASS,equal highs and lows and range full and sequential event equality
+PAX2_ASSERT,PASS,equal highs and lows and range every historical event prefix invariant
+PAX2_ASSERT,PASS,range with exact equal highs and lows
+PAX2_CASE,range,STRUCT_RANGING,EH=1,EL=1
+PAX2_TRACE,range,EH,STRUCT_UNKNOWN,at=2024.02.01 22:00,level=127
+PAX2_TRACE,range,EL,STRUCT_UNKNOWN,at=2024.02.02 04:00,level=83
+PAX2_TRACE,range,EH,STRUCT_RANGING,at=2024.02.02 10:00,level=127
+PAX2_TRACE,range,EL,STRUCT_RANGING,at=2024.02.02 16:00,level=83
+PAX2_TRACE,range,EH,STRUCT_RANGING,at=2024.02.02 22:00,level=127
+PAX2_ASSERT,PASS,observable separated support reaction
+PAX2_ASSERT,PASS,failed breakout, sweeps and later closing breakout full and sequential event equality
+PAX2_ASSERT,PASS,failed breakout, sweeps and later closing breakout every historical event prefix invariant
+PAX2_ASSERT,PASS,failed breakout records wick only at first penetration
+PAX2_ASSERT,PASS,bearish sweep exact penetration wick and timestamp
+PAX2_ASSERT,PASS,bullish sweep exact penetration and trigger
+PAX2_ASSERT,PASS,closing displacement after wick is a distinct BOS
+PAX2_ASSERT,PASS,two later recrosses retain one BOS and emit one repeat-test record
+PAX2_ASSERT,PASS,resistance becomes support on closing break
+PAX2_ASSERT,PASS,CHoCH without reversal full and sequential event equality
+PAX2_ASSERT,PASS,CHoCH without reversal every historical event prefix invariant
+PAX2_ASSERT,PASS,protected low breach records prior trend without declaring reversal
+PAX2_ASSERT,PASS,failed CHoCH full and sequential event equality
+PAX2_ASSERT,PASS,failed CHoCH every historical event prefix invariant
+PAX2_ASSERT,PASS,reclaim fails candidate and restores prior state
+PAX2_ASSERT,PASS,opposite structure confirmation full and sequential event equality
+PAX2_ASSERT,PASS,opposite structure confirmation every historical event prefix invariant
+PAX2_ASSERT,PASS,two post-CHoCH legs confirm opposite structure
+PAX2_ASSERT,PASS,higher timeframe delayed confirmation full and sequential event equality
+PAX2_ASSERT,PASS,higher timeframe delayed confirmation every historical event prefix invariant
+PAX2_ASSERT,PASS,H4 external swing unavailable before right confirmation
+PAX2_ASSERT,PASS,H4 swing records late actual observation time
+PAX2_ASSERT,PASS,unexpected missing candles full and sequential event equality
+PAX2_ASSERT,PASS,unexpected missing candles every historical event prefix invariant
+PAX2_ASSERT,PASS,declared session gap full and sequential event equality
+PAX2_ASSERT,PASS,declared session gap every historical event prefix invariant
+PAX2_ASSERT,PASS,declared closure distinct from unknown gap
+PAX2_ASSERT,PASS,known expected-open gap classified separately
+PAX2_ASSERT,PASS,explicit calendar accepts canonical windows and rejects invalid input
+PAX2_ASSERT,PASS,invalid prices invalid batch atomic and replay rejects
+PAX2_ASSERT,PASS,invalid prices prior confirmed prefix invariant
+PAX2_ASSERT,PASS,duplicate timestamp invalid batch atomic and replay rejects
+PAX2_ASSERT,PASS,duplicate timestamp prior confirmed prefix invariant
+PAX2_ASSERT,PASS,zero-range bar full and sequential event equality
+PAX2_ASSERT,PASS,zero-range bar every historical event prefix invariant
+PAX2_ASSERT,PASS,insufficient warm-up full and sequential event equality
+PAX2_ASSERT,PASS,insufficient warm-up every historical event prefix invariant
+PAX2_ASSERT,PASS,short history remains warming
+PAX2_ASSERT,PASS,ambiguous outside bar full and sequential event equality
+PAX2_ASSERT,PASS,ambiguous outside bar every historical event prefix invariant
+PAX2_ASSERT,PASS,dual pivot records observations without promoting legs
+PAX2_ASSERT,PASS,failed batch leaves watermark untouched
+PAX2_ASSERT,PASS,retry commits once and repeated batch is idempotent
+PAX2_ASSERT,PASS,historical OHLC revision is rejected before mutation
+PAX2_ASSERT,PASS,out-of-order append is rejected
+PAX2_ASSERT,PASS,symbol isolation rejects other instrument
+PAX2_ASSERT,PASS,timeframe isolation rejects another stream
+PAX2_ASSERT,PASS,bounded ring retains newest events in chronological order
+PAX2_ASSERT,PASS,retention boundary does not imply revision coverage
+PAX2_NATIVE_RESULT,passed=95,failed=0
+
+[Preserved Phase 01 suite]
+PAX1_SELFTEST_STARTED
+PAX1_SELFTEST,PASS,valid configuration
+PAX1_SELFTEST,PASS,overnight session UTC conversion
+PAX1_SELFTEST,PASS,exclusive session close
+PAX1_SELFTEST,PASS,invalid UTC offset
+PAX1_SELFTEST,PASS,invalid tick age configuration
+PAX1_SELFTEST,PASS,chart modes available
+PAX1_SELFTEST,PASS,backtest is tester only
+PAX1_SELFTEST,PASS,demo is always rejected
+PAX1_SELFTEST,PASS,valid percentage point risk limits
+PAX1_SELFTEST,PASS,reject factor of 100
+PAX1_SELFTEST,PASS,reject negative risk
+PAX1_SELFTEST,PASS,reject aggregate below per trade
+PAX1_SELFTEST,PASS,detect chart affixes
+PAX1_SELFTEST,PASS,validate explicit affixes
+PAX1_SELFTEST,PASS,reject mismatched affixes
+PAX1_SELFTEST,PASS,reject unsupported market
+PAX1_SELFTEST,PASS,reject nonexistent terminal symbol
+PAX1_SELFTEST,PASS,select initial symbol cursor
+PAX1_SELFTEST,PASS,new bar
+PAX1_SELFTEST,PASS,duplicate bar
+PAX1_SELFTEST,PASS,out of order bar
+PAX1_SELFTEST,PASS,subsequent bar
+PAX1_SELFTEST,PASS,same-symbol reinitialization preserves cursor
+PAX1_SELFTEST,PASS,chart symbol switch uses its own cursor
+PAX1_SELFTEST,PASS,switch back preserves earlier symbol cursor
+PAX1_SELFTEST,PASS,fresh tick at boundary
+PAX1_SELFTEST,PASS,stale tick
+PAX1_SELFTEST,PASS,future tick
+PAX1_SELFTEST,PASS,inconsistent millisecond timestamp
+PAX1_SELFTEST,PASS,prime quote age with delayed initial quote
+PAX1_SELFTEST,PASS,monotonic age inclusive boundary
+PAX1_SELFTEST,PASS,stalled server watermark cannot keep quote fresh
+PAX1_SELFTEST,PASS,reject regressed quote timestamp
+PAX1_SELFTEST,PASS,new quote renews age
+PAX1_SELFTEST,PASS,chart reinitialization resets quote age
+PAX1_SELFTEST,PASS,crossed quote
+PAX1_SELFTEST,PASS,valid volume grid
+PAX1_SELFTEST,PASS,invalid volume step
+PAX1_SELFTEST,PASS,off grid volume minimum
+PAX1_SELFTEST,PASS,inverted volume range
+PAX1_SELFTEST,PASS,closed H1 excludes forming OHLC
+PAX1_SELFTEST,PASS,short history
+PAX1_SELFTEST,PASS,unsynchronized series
+PAX1_SELFTEST,PASS,forming H1 cannot confirm early
+PAX1_SELFTEST,PASS,stale latest H1 interval
+PAX1_SELFTEST,PASS,reject quote from before the forming interval
+PAX1_SELFTEST,PASS,reject contiguous H1 bars off the standard timeframe grid
+PAX1_SELFTEST,PASS,gap in history
+PAX1_SELFTEST,PASS,inconsistent closed OHLC
+PAX1_SELFTEST,PASS,execution gate denies authorization
+PAX1_SELFTEST,PASS,deterministic setup ID
+PAX1_SELFTEST,PASS,direction changes setup ID
+PAX1_SELFTEST,PASS,pattern key changes setup ID
+PAX1_SELFTEST,PASS,cursor round trip
+PAX1_SELFTEST,PASS,reject unknown state version
+PAX1_SELFTEST,PASS,reject malformed state
+PAX1_SELFTEST,PASS,reject negative timestamp
+PAX1_SELFTEST,PASS,reject out of range timestamp
+PAX1_SELFTEST_RESULT,passed=58,failed=0

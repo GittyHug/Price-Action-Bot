@@ -7,7 +7,8 @@ $root = Split-Path -Parent $PSScriptRoot
 $logDirectory = Join-Path $root 'build'
 New-Item -ItemType Directory -Path $logDirectory -Force | Out-Null
 
-foreach ($entry in @('Experts\PAX1', 'Scripts\PAX1SelfTest', 'Experts\PAX1Qualification', 'Scripts\PAX1HistoryProbe')) {
+foreach ($entry in @('Experts\PAX1', 'Scripts\PAX1SelfTest', 'Experts\PAX1Qualification',
+                    'Scripts\PAX1HistoryProbe', 'Scripts\PAX1IntelligenceTest')) {
     $source = Join-Path $root "MQL5\$entry.mq5"
     $binary = Join-Path $root "MQL5\$entry.ex5"
     $name = Split-Path -Leaf $entry
